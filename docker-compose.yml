@@ -1,0 +1,33 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: lab-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+      - node
+      - python
+
+  php:
+    build:
+      context: ./php
+    container_name: lab-php
+    ports:
+      - "8001:8000"
+
+  node:
+    build:
+      context: ./node
+    container_name: lab-node
+    ports:
+      - "8002:3000"
+
+  python:
+    build:
+      context: ./python
+    container_name: lab-python
+    ports:
+      - "8003:5000"
